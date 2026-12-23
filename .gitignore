@@ -1,0 +1,6 @@
+# Secrets and local tool state: never push
+.env*
+supabase/.temp/
+supabase/.branches/
+node_modules/
+.DS_Store

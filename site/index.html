@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our Wardrobe</title>
+<meta name="theme-color" content="#fffefb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23201515' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Signed out -->
+<section id="signin" class="signin" hidden>
+  <div class="signin-card">
+    <span class="tag">Just the two of us</span>
+    <h1 class="h1">Our Wardrobe</h1>
+    <p class="lead muted">Your clothes, her clothes, and one tap to decide what to wear today.</p>
+    <button id="google" class="btn btn-block-lg" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="g"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>
+      Continue with Google
+    </button>
+    <form id="magic" class="magic">
+      <label for="magic-email" class="muted small">Or get a sign-in link by email</label>
+      <div class="row">
+        <input id="magic-email" type="email" required placeholder="you@gmail.com" autocomplete="email">
+        <button class="btn btn-outline btn-sm" type="submit">Send link</button>
+      </div>
+    </form>
+    <p id="signin-msg" class="small muted" role="status"></p>
+  </div>
+</section>
+
+<!-- Signed in -->
+<div id="app" hidden>
+  <header class="hdr">
+    <a class="brand" href="#today"><span class="mark" aria-hidden="true"></span><span>Our Wardrobe</span></a>
+    <nav class="hdr-nav" aria-label="Sections">
+      <a class="nav-link" href="#today" data-view="today">Today</a>
+      <a class="nav-link" href="#his" data-view="his">His closet</a>
+      <a class="nav-link" href="#hers" data-view="hers">Her closet</a>
+    </nav>
+    <div class="hdr-right">
+      <button id="add-btn" class="btn btn-pill" type="button">+ Add clothes</button>
+      <button id="signout" class="btn btn-outline btn-pill hide-m" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p id="banner" class="banner" hidden></p>
+
+    <!-- Today -->
+    <section id="view-today" class="view">
+      <div class="sec hero">
+        <div class="wrap stack">
+          <span class="tag" id="today-date"></span>
+          <h1 class="h1">What to wear today</h1>
+          <div class="controls">
+            <div>
+              <div class="eyebrow">For</div>
+              <div class="seg" role="group" aria-label="Who is getting dressed">
+                <button type="button" data-for="him" aria-pressed="true">Him</button>
+                <button type="button" data-for="her" aria-pressed="false">Her</button>
+                <button type="button" data-for="both" aria-pressed="false">Both of us</button>
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow">Occasion</div>
+              <div class="chips" id="occasions" role="group" aria-label="Occasion"></div>
+            </div>
+          </div>
+          <div><button id="pick" class="btn btn-lg" type="button">Pick today's outfit</button></div>
+        </div>
+      </div>
+      <div class="sec-sm">
+        <div class="wrap" id="looks" aria-live="polite">
+          <div class="empty">Tap <b>Pick today's outfit</b> and we'll put a look together from your closet, shoes included.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closet (his or hers) -->
+    <section id="view-closet" class="view" hidden>
+      <div class="closet wrap">
+        <aside class="side" aria-label="Categories">
+          <div class="eyebrow side-title" id="side-title">His closet</div>
+          <ul id="cats" class="cats"></ul>
+        </aside>
+        <div class="closet-main">
+          <div class="crumbs muted small" id="crumbs"></div>
+          <div class="closet-head">
+            <h2 class="h2" id="closet-h">All clothes</h2>
+            <button class="btn btn-outline btn-sm" type="button" id="add-here">+ Add</button>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="closet-empty" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#today" data-view="today">Today</a>
+    <a href="#his" data-view="his">His</a>
+    <a href="#hers" data-view="hers">Hers</a>
+    <button id="signout-m" type="button">Sign out</button>
+  </nav>
+</div>
+
+<!-- Add / edit -->
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form id="item-form" method="dialog">
+    <div class="dlg-head">
+      <h2 class="h3" id="dlg-h">Add clothes</h2>
+      <button type="button" class="x" id="dlg-close" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-body">
+      <label class="drop" id="drop" for="photo">
+        <div class="studio" id="preview"><span class="drop-hint"><b>Take or choose a photo</b><br>We'll remove the background so it looks like a new product shot.</span></div>
+        <input id="photo" type="file" accept="image/*">
+      </label>
+      <p id="photo-status" class="small muted" role="status"></p>
+      <div class="row" id="ver-row" hidden>
+        <span class="small muted">Show</span>
+        <div class="seg seg-sm" role="group" aria-label="Photo version">
+          <button type="button" data-ver="clean" aria-pressed="true">Cleaned</button>
+          <button type="button" data-ver="orig" aria-pressed="false">Original</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-name" class="eyebrow">Name</label>
+        <input id="f-name" type="text" required maxlength="60" placeholder="e.g. Navy linen shirt">
+      </div>
+      <div class="field">
+        <span class="eyebrow">Whose</span>
+        <div class="seg" role="group" aria-label="Whose" id="f-owner">
+          <button type="button" data-owner="him" aria-pressed="true">His</button>
+          <button type="button" data-owner="her" aria-pressed="false">Hers</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="eyebrow">Type</span>
+        <div class="chips" id="f-cat" role="radiogroup" aria-label="Type"></div>
+      </div>
+      <div class="field">
+        <span class="eyebrow">Good for <span class="muted">(leave empty for anything)</span></span>
+        <div class="chips" id="f-occ" role="group" aria-label="Good for"></div>
+      </div>
+      <div class="field row">
+        <label for="f-color" class="eyebrow">Main colour</label>
+        <input id="f-color" type="color" value="#5b6b8c">
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline btn-sm danger" id="f-delete" hidden>Delete</button>
+      <span id="f-status" class="small muted" role="status"></span>
+      <button type="submit" class="btn btn-sm" id="f-save">Save</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
